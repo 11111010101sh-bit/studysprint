@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySprint — 24-Hour Academic Help</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════ */
+:root {
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --surface2: #1f1f1f;
+  --surface3: #2a2a2a;
+  --border: #2e2e2e;
+  --border2: #3a3a3a;
+  --text: #f0ede8;
+  --text2: #9a9490;
+  --text3: #5e5a56;
+  --accent: #f5a623;
+  --accent2: #e84f2d;
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --red: #ef4444;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;font-family:'Instrument Sans',sans-serif}
+input,select,textarea{font-family:'Instrument Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+
+/* ═══════════════════════════════════════════
+   LANDING PAGE
+═══════════════════════════════════════════ */
+#landingPage {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* NAV */
+.landing-nav {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 3rem;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,14,14,0.9);backdrop-filter:blur(16px);
+}
+.logo {
+  font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;
+  letter-spacing:-0.02em;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text2);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.btn-login{
+  padding:.6rem 1.4rem;border-radius:2rem;border:1.5px solid var(--border2);
+  background:transparent;color:var(--text);font-size:.88rem;font-weight:600;
+  transition:all .2s;
+}
+.btn-login:hover{background:var(--surface2);border-color:var(--accent)}
+.btn-cta{
+  padding:.65rem 1.5rem;border-radius:2rem;border:none;
+  background:linear-gradient(135deg,var(--accent),#e8921a);
+  color:#000;font-size:.88rem;font-weight:700;
+  transition:all .2s;box-shadow:0 4px 16px rgba(245,166,35,0.3);
+}
+.btn-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,166,35,0.45)}
+
+/* HERO */
+.hero {
+  flex:1;display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;padding:5rem 3rem 4rem;align-items:center;
+  max-width:1200px;margin:0 auto;width:100%;
+}
+.hero-eyebrow {
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.25);
+  color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:.35rem .85rem;border-radius:2rem;
+  margin-bottom:1.5rem;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);
+  animation:livepulse 1.5s infinite}
+@keyframes livepulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,0.4)}
+  50%{opacity:.8;box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.hero h1 {
+  font-family:'Fraunces',serif;font-size:clamp(2.5rem,4.5vw,4rem);
+  font-weight:900;line-height:1.05;letter-spacing:-0.04em;
+}
+.hero h1 .highlight{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  margin-top:1.25rem;font-size:1.05rem;color:var(--text2);
+  line-height:1.75;max-width:480px;font-weight:400;
+}
+.hero-actions{display:flex;gap:.75rem;margin-top:2rem;flex-wrap:wrap}
+.hero-social-proof{
+  margin-top:2rem;display:flex;align-items:center;gap:1rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.avatars{display:flex}
+.avatars span{
+  width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:700;margin-left:-8px;
+  background:var(--surface3);color:var(--accent);
+}
+.avatars span:first-child{margin-left:0}
+.proof-text{font-size:.82rem;color:var(--text2);line-height:1.4}
+.proof-text strong{color:var(--text);font-weight:600}
+
+/* HERO VISUAL — App preview */
+.hero-visual{position:relative}
+.app-preview{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.app-topbar{
+  background:var(--surface2);padding:.75rem 1.25rem;
+  display:flex;align-items:center;gap:.75rem;
+  border-bottom:1px solid var(--border);
+}
+.tbar-dots{display:flex;gap:.35rem}
+.tbar-dots span{width:9px;height:9px;border-radius:50%}
+.tbar-dots span:nth-child(1){background:#ff5f57}
+.tbar-dots span:nth-child(2){background:#febc2e}
+.tbar-dots span:nth-child(3){background:#28c840}
+.tbar-url{
+  flex:1;background:var(--surface3);border-radius:6px;
+  padding:.3rem .75rem;font-size:.75rem;color:var(--text3);
+  text-align:center;
+}
+.app-content{padding:1.25rem}
+.app-section-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem}
+.app-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.app-chip{
+  padding:.3rem .7rem;border-radius:2rem;font-size:.75rem;font-weight:600;
+  border:1px solid var(--border2);color:var(--text2);background:var(--surface2);
+  cursor:pointer;transition:all .2s;
+}
+.app-chip.on{background:rgba(245,166,35,0.15);border-color:var(--accent);color:var(--accent)}
+.app-doubt{
+  background:var(--surface2);border-radius:10px;padding:.85rem;
+  font-size:.8rem;color:var(--text2);border:1px solid var(--border);
+  margin-bottom:.85rem;line-height:1.5;
+}
+.app-doubt strong{color:var(--text);display:block;margin-bottom:.2rem;font-size:.78rem}
+.app-connect-btn{
+  width:100%;padding:.7rem;background:linear-gradient(135deg,var(--accent),#e8921a);
+  color:#000;font-weight:700;font-size:.85rem;border:none;border-radius:10px;
+  transition:all .2s;
+}
+.app-tutor-row{
+  display:flex;align-items:center;gap:.6rem;margin-top:.75rem;
+  padding:.65rem;background:rgba(34,197,94,0.07);border-radius:10px;
+  border:1px solid rgba(34,197,94,0.2);
+}
+.tutor-av{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.8rem;color:#fff;flex-shrink:0;
+}
+.tutor-av.g1{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.tutor-av.g2{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.tutor-info{flex:1}
+.tutor-info strong{font-size:.82rem;display:block;color:var(--text)}
+.tutor-info span{font-size:.72rem;color:var(--green)}
+.tutor-rating{font-size:.78rem;color:var(--accent);font-weight:700}
+
+.float-badge{
+  position:absolute;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:12px;padding:.6rem 1rem;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  font-size:.78rem;font-weight:600;color:var(--text);
+  display:flex;align-items:center;gap:.4rem;white-space:nowrap;
+  animation:fbfloat 3s ease-in-out infinite;
+}
+.float-badge.fb1{top:-1.2rem;right:-1.5rem;animation-delay:0s}
+.float-badge.fb2{bottom:1rem;left:-2rem;animation-delay:-1.5s}
+.float-badge .fb-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+@keyframes fbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* FEATURE STRIP */
+.feature-strip{
+  background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:2rem 3rem;
+}
+.strip-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+}
+.strip-item{display:flex;align-items:flex-start;gap:.85rem}
+.strip-icon{
+  font-size:1.5rem;width:44px;height:44px;border-radius:10px;
+  background:var(--surface2);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.strip-item h4{font-size:.88rem;font-weight:700;margin-bottom:.2rem;color:var(--text)}
+.strip-item p{font-size:.78rem;color:var(--text2);line-height:1.5}
+
+/* ═══════════════════════════════════════════
+   AUTH MODAL
+═══════════════════════════════════════════ */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);
+  z-index:200;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.modal-backdrop.open{display:flex;animation:mfadein .2s ease}
+@keyframes mfadein{from{opacity:0}to{opacity:1}}
+.auth-modal{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:20px;padding:2.5rem;width:90%;max-width:420px;
+  position:relative;animation:mslideup .3s ease;
+}
+@keyframes mslideup{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.auth-modal .close-btn{
+  position:absolute;top:1.25rem;right:1.25rem;
+  background:var(--surface2);border:none;width:30px;height:30px;
+  border-radius:50%;color:var(--text2);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.auth-modal .close-btn:hover{background:var(--surface3);color:var(--text)}
+.auth-modal h2{
+  font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;
+  margin-bottom:.35rem;
+}
+.auth-modal .auth-sub{font-size:.88rem;color:var(--text2);margin-bottom:1.75rem}
+.auth-tabs{display:flex;gap:0;margin-bottom:1.75rem;background:var(--surface2);border-radius:10px;padding:.25rem}
+.auth-tab{
+  flex:1;padding:.55rem;border-radius:8px;border:none;background:transparent;
+  color:var(--text2);font-size:.88rem;font-weight:600;transition:all .2s;
+}
+.auth-tab.active{background:var(--surface3);color:var(--text)}
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-bottom:.4rem}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:.75rem .9rem;
+  background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:10px;color:var(--text);font-size:.92rem;
+  outline:none;transition:border-color .2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text3)}
+.form-group select option{background:var(--surface2)}
+.submit-btn{
+  width:100%;padding:.9rem;
+  background:linear-gradient(135deg,var(--accent),#e8921a);
+  color:#000;border:none;border-radius:12px;
+  font-size:.95rem;font-weight:700;
+  transition:all .2s;margin-top:.5rem;
+}
+.submit-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,166,35,0.4)}
+.auth-error{
+  background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);
+  color:#fca5a5;font-size:.82rem;padding:.6rem .85rem;border-radius:8px;
+  margin-bottom:1rem;display:none;
+}
+.switch-auth{font-size:.82rem;color:var(--text2);text-align:center;margin-top:1rem}
+.switch-auth a{color:var(--accent);font-weight:600;cursor:pointer}
+
+/* ═══════════════════════════════════════════
+   MAIN APP (after login)
+═══════════════════════════════════════════ */
+#appPage{display:none;min-height:100vh;flex-direction:column}
+#appPage.active{display:flex}
+
+.app-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2rem;background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+.app-nav .logo{font-size:1.3rem}
+.user-pill{
+  display:flex;align-items:center;gap:.6rem;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:2rem;padding:.4rem .85rem .4rem .5rem;
+}
+.user-av{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:800;color:#000;flex-shrink:0;
+}
+.user-pill span{font-size:.82rem;font-weight:600}
+.logout-btn{
+  background:none;border:none;color:var(--text3);font-size:.78rem;
+  margin-left:.25rem;transition:color .2s;font-weight:500;
+}
+.logout-btn:hover{color:var(--accent2)}
+
+/* PROGRESS BAR */
+.progress-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:1.25rem 2rem;
+}
+.progress-inner{max-width:900px;margin:0 auto}
+.progress-steps{display:flex;align-items:center;gap:0}
+.p-step{
+  display:flex;align-items:center;gap:.6rem;flex:1;
+  position:relative;
+}
+.p-step:not(:last-child)::after{
+  content:'';position:absolute;left:calc(1.5rem + .6rem);right:0;top:50%;
+  height:2px;background:var(--border);z-index:0;
+  transform:translateY(-50%);
+}
+.p-step.done:not(:last-child)::after{background:var(--accent)}
+.p-step.active:not(:last-child)::after{background:var(--border)}
+.p-num{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;border:2px solid var(--border);
+  background:var(--surface2);color:var(--text3);
+  position:relative;z-index:1;flex-shrink:0;transition:all .3s;
+}
+.p-step.done .p-num{background:var(--accent);border-color:var(--accent);color:#000}
+.p-step.active .p-num{border-color:var(--accent);color:var(--accent);background:rgba(245,166,35,0.1)}
+.p-label{font-size:.8rem;font-weight:600;color:var(--text3);transition:color .3s}
+.p-step.done .p-label{color:var(--text2)}
+.p-step.active .p-label{color:var(--text);font-weight:700}
+
+/* MAIN CONTENT AREA */
+.app-content-area{flex:1;padding:2rem;max-width:1000px;margin:0 auto;width:100%}
+
+/* SECTION HEADING */
+.section-heading{margin-bottom:1.75rem}
+.section-heading h2{
+  font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;
+  letter-spacing:-0.03em;margin-bottom:.35rem;
+}
+.section-heading p{font-size:.92rem;color:var(--text2);line-height:1.6}
+
+/* ═══ TAB 1: SUBJECTS ═══ */
+.subjects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.subject-card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:var(--radius);padding:1.35rem 1.25rem;
+  cursor:pointer;transition:all .25s;position:relative;
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.subject-card:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-2px)}
+.subject-card.selected{border-color:var(--accent);background:rgba(245,166,35,0.07)}
+.subject-card.selected::after{
+  content:'✓';position:absolute;top:.75rem;right:.75rem;
+  width:22px;height:22px;border-radius:50%;background:var(--accent);
+  color:#000;font-size:.75rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Instrument Sans',sans-serif;
+}
+.subj-icon{font-size:1.75rem;display:block;margin-bottom:.25rem}
+.subj-name{font-size:.95rem;font-weight:700;color:var(--text)}
+.subj-meta{font-size:.78rem;color:var(--text2)}
+.subj-tag{
+  display:inline-block;padding:.15rem .5rem;border-radius:4px;
+  font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  background:rgba(59,130,246,0.15);color:#93c5fd;margin-top:.25rem;
+}
+.subj-tag.hot{background:rgba(239,68,68,0.15);color:#fca5a5}
+.subj-tag.new{background:rgba(34,197,94,0.15);color:#86efac}
+
+.next-btn{
+  padding:.85rem 2rem;background:linear-gradient(135deg,var(--accent),#e8921a);
+  color:#000;border:none;border-radius:12px;font-size:.95rem;font-weight:700;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.next-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,166,35,0.35)}
+.next-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ═══ TAB 2: POST DOUBT ═══ */
+.doubt-form-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;
+}
+.doubt-form-card h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;color:var(--text)}
+.doubt-type-row{display:flex;gap:.65rem;margin-bottom:1.25rem}
+.dtype-btn{
+  flex:1;padding:.65rem;border:1.5px solid var(--border);border-radius:10px;
+  background:var(--surface2);color:var(--text2);font-size:.85rem;font-weight:600;
+  transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:.25rem;
+}
+.dtype-btn span.dtype-icon{font-size:1.4rem}
+.dtype-btn:hover,.dtype-btn.sel{border-color:var(--accent);color:var(--accent);background:rgba(245,166,35,0.07)}
+.priority-row{display:flex;gap:.65rem;margin-bottom:1.25rem}
+.prio-btn{
+  flex:1;padding:.55rem;border:1.5px solid var(--border);border-radius:8px;
+  background:var(--surface2);color:var(--text2);font-size:.82rem;font-weight:600;
+  transition:all .2s;text-align:center;
+}
+.prio-btn:hover,.prio-btn.sel{border-color:var(--accent);color:var(--accent);background:rgba(245,166,35,0.07)}
+.prio-btn.sel.urgent{border-color:var(--accent2);color:var(--accent2);background:rgba(232,79,45,0.07)}
+.char-count{font-size:.75rem;color:var(--text3);text-align:right;margin-top:.3rem}
+
+.image-upload-area{
+  border:2px dashed var(--border2);border-radius:10px;
+  padding:1.5rem;text-align:center;cursor:pointer;
+  transition:all .2s;background:var(--surface2);
+}
+.image-upload-area:hover{border-color:var(--accent);background:rgba(245,166,35,0.04)}
+.image-upload-area .upload-icon{font-size:2rem;display:block;margin-bottom:.5rem}
+.image-upload-area p{font-size:.85rem;color:var(--text2)}
+.image-upload-area span{font-size:.75rem;color:var(--text3)}
+.uploaded-preview{
+  display:none;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;
+}
+.preview-chip{
+  background:var(--surface3);border:1px solid var(--border2);
+  border-radius:6px;padding:.35rem .65rem;font-size:.78rem;color:var(--text2);
+  display:flex;align-items:center;gap:.4rem;
+}
+.preview-chip button{background:none;border:none;color:var(--text3);font-size:.9rem;line-height:1}
+
+.selected-subject-chip{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);
+  color:var(--accent);padding:.4rem .85rem;border-radius:2rem;
+  font-size:.82rem;font-weight:700;margin-bottom:1.25rem;
+}
+
+/* ═══ TAB 3: TUTOR CONNECTION ═══ */
+.tutors-toolbar{
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap;
+}
+.filter-select{
+  padding:.5rem .9rem;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:8px;color:var(--text);font-size:.85rem;outline:none;cursor:pointer;
+  transition:border-color .2s;
+}
+.filter-select:focus{border-color:var(--accent)}
+.filter-select option{background:var(--surface2)}
+.search-input{
+  flex:1;min-width:180px;padding:.5rem .9rem;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:8px;color:var(--text);font-size:.85rem;outline:none;
+  transition:border-color .2s;
+}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--accent)}
+
+.tutors-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.tutor-card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;
+  cursor:pointer;transition:all .25s;position:relative;
+}
+.tutor-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.tutor-card.selected{border-color:var(--accent);background:rgba(245,166,35,0.04)}
+.tutor-card-header{display:flex;align-items:flex-start;gap:.85rem;margin-bottom:1rem}
+.t-av{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;
+  position:relative;
+}
+.t-av .online-ring{
+  position:absolute;bottom:1px;right:1px;
+  width:12px;height:12px;border-radius:50%;
+  border:2px solid var(--surface);
+}
+.t-av .online-ring.online{background:var(--green)}
+.t-av .online-ring.busy{background:var(--accent)}
+.t-av .online-ring.offline{background:var(--text3)}
+.t-name{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.15rem}
+.t-degree{font-size:.78rem;color:var(--text2);margin-bottom:.25rem}
+.t-status{font-size:.75rem;font-weight:600}
+.t-status.online{color:var(--green)}
+.t-status.busy{color:var(--accent)}
+.t-status.offline{color:var(--text3)}
+.tutor-badges{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
+.t-badge{
+  font-size:.68rem;font-weight:700;padding:.2rem .5rem;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.04em;
+}
+.t-badge.verified{background:rgba(59,130,246,0.15);color:#93c5fd}
+.t-badge.top{background:rgba(245,166,35,0.15);color:var(--accent)}
+.t-badge.jee{background:rgba(168,85,247,0.15);color:#c4b5fd}
+.t-badge.neet{background:rgba(34,197,94,0.15);color:#86efac}
+.t-badge.fast{background:rgba(239,68,68,0.15);color:#fca5a5}
+.tutor-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.85rem}
+.tstat{text-align:center}
+.tstat .tv{font-size:.95rem;font-weight:800;color:var(--text)}
+.tstat .tl{font-size:.68rem;color:var(--text3);margin-top:.1rem}
+.tutor-subjects{display:flex;flex-wrap:wrap;gap:.35rem}
+.ts-chip{
+  font-size:.72rem;padding:.2rem .55rem;border-radius:4px;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text2);
+}
+.connect-tutor-btn{
+  width:100%;margin-top:1rem;padding:.7rem;
+  background:linear-gradient(135deg,var(--accent),#e8921a);
+  color:#000;border:none;border-radius:10px;
+  font-size:.88rem;font-weight:700;transition:all .2s;
+}
+.connect-tutor-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(245,166,35,0.35)}
+.connect-tutor-btn.secondary{
+  background:var(--surface2);color:var(--text);
+  border:1.5px solid var(--border2);box-shadow:none;
+}
+.connect-tutor-btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ CALL SCREEN ═══ */
+#callScreen{
+  display:none;position:fixed;inset:0;background:var(--bg);z-index:300;
+  flex-direction:column;
+}
+#callScreen.active{display:flex}
+.call-header{
+  padding:1rem 1.5rem;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.call-title{font-family:'Fraunces',serif;font-size:1rem;font-weight:700}
+.call-timer{
+  font-size:.88rem;color:var(--accent);font-weight:700;
+  font-variant-numeric:tabular-nums;
+  background:rgba(245,166,35,0.1);padding:.3rem .65rem;border-radius:6px;
+}
+.call-body{flex:1;display:grid;grid-template-columns:1fr 320px;overflow:hidden}
+.call-main{
+  background:#000;position:relative;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+.tutor-video-area{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;
+  background:linear-gradient(135deg,#0a0a1a,#0a1a0a);
+}
+.tutor-video-avatar{
+  width:96px;height:96px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;font-weight:800;color:#fff;
+  animation:tutor-pulse 2s ease-in-out infinite;
+  border:3px solid rgba(245,166,35,0.4);
+}
+@keyframes tutor-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,166,35,0.2)}50%{box-shadow:0 0 0 16px rgba(245,166,35,0)}}
+.tutor-video-name{color:var(--text);font-size:1.1rem;font-weight:700}
+.tutor-video-status{color:var(--text2);font-size:.85rem}
+.self-video{
+  position:absolute;bottom:1rem;right:1rem;
+  width:120px;height:90px;background:var(--surface2);
+  border-radius:10px;border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;overflow:hidden;
+}
+.call-sidebar{
+  background:var(--surface);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+}
+.call-sidebar-tabs{
+  display:flex;border-bottom:1px solid var(--border);
+}
+.cst{
+  flex:1;padding:.75rem;font-size:.8rem;font-weight:700;border:none;
+  background:transparent;color:var(--text3);transition:all .2s;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.cst.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-panel{flex:1;overflow-y:auto;padding:1rem;display:none}
+.sidebar-panel.active{display:block}
+/* doubt display */
+.doubt-display-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;padding:1rem;margin-bottom:1rem;
+}
+.doubt-display-card h4{font-size:.78rem;font-weight:700;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.doubt-display-card p{font-size:.88rem;color:var(--text);line-height:1.55}
+/* chat */
+.chat-messages{
+  display:flex;flex-direction:column;gap:.5rem;min-height:200px;
+}
+.chat-msg{
+  max-width:85%;padding:.6rem .8rem;border-radius:10px;
+  font-size:.82rem;line-height:1.5;
+}
+.chat-msg.tutor{background:var(--surface2);color:var(--text);border-bottom-left-radius:3px;align-self:flex-start}
+.chat-msg.student{background:rgba(245,166,35,0.15);color:var(--text);border-bottom-right-radius:3px;align-self:flex-end;border:1px solid rgba(245,166,35,0.2)}
+.chat-msg .msg-sender{font-size:.7rem;color:var(--text3);margin-bottom:.2rem;font-weight:700}
+.chat-input-row{
+  display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--border);
+}
+.chat-input{
+  flex:1;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:.5rem .75rem;color:var(--text);font-size:.85rem;
+  outline:none;transition:border-color .2s;
+}
+.chat-input:focus{border-color:var(--accent)}
+.chat-send-btn{
+  padding:.5rem .85rem;background:var(--accent);color:#000;
+  border:none;border-radius:8px;font-size:.82rem;font-weight:700;transition:all .2s;
+}
+/* whiteboard */
+#whiteboardCanvas{
+  background:#fff;border-radius:8px;display:block;width:100%;cursor:crosshair;
+  touch-action:none;
+}
+.wb-tools{display:flex;gap:.35rem;margin-bottom:.65rem;flex-wrap:wrap}
+.wb-tool{
+  padding:.35rem .65rem;border:1px solid var(--border2);border-radius:6px;
+  background:var(--surface2);color:var(--text2);font-size:.75rem;font-weight:600;
+  transition:all .2s;
+}
+.wb-tool:hover,.wb-tool.sel{background:var(--surface3);border-color:var(--accent);color:var(--accent)}
+.color-picker-row{display:flex;gap:.35rem;margin-bottom:.65rem}
+.cpick{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .2s}
+.cpick.active{border-color:var(--text);transform:scale(1.2)}
+
+/* call controls */
+.call-controls{
+  padding:1rem 1.5rem;background:var(--surface);border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+}
+.ctrl-btn{
+  width:48px;height:48px;border-radius:50%;border:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;transition:all .2s;cursor:pointer;
+}
+.ctrl-btn.default{background:var(--surface2);color:var(--text)}
+.ctrl-btn.default:hover{background:var(--surface3)}
+.ctrl-btn.off{background:var(--surface3);color:var(--text3)}
+.ctrl-btn.end{background:var(--red);color:#fff;width:56px;height:56px;font-size:1.4rem}
+.ctrl-btn.end:hover{background:#dc2626}
+.ctrl-label{font-size:.7rem;color:var(--text3);margin-top:.25rem;text-align:center}
+.ctrl-item{display:flex;flex-direction:column;align-items:center;gap:.1rem}
+
+/* CONNECTING OVERLAY */
+.connecting-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.85);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:10;gap:1rem;
+}
+.connecting-overlay h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--text)}
+.connecting-overlay p{font-size:.88rem;color:var(--text2)}
+.spinner{
+  width:48px;height:48px;border-radius:50%;
+  border:3px solid var(--border2);border-top-color:var(--accent);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══ TAB 4: PAYMENT ═══ */
+.payment-layout{display:grid;grid-template-columns:1fr 340px;gap:1.5rem}
+.payment-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.75rem;
+}
+.payment-card h3{
+  font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;
+  margin-bottom:1.25rem;padding-bottom:.85rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.5rem;
+}
+.session-summary-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;padding-bottom:.85rem;border-bottom:1px solid var(--border)}
+.sr-label{font-size:.85rem;color:var(--text2)}
+.sr-value{font-size:.9rem;font-weight:600;color:var(--text)}
+.sr-value.accent{color:var(--accent);font-size:1.1rem;font-weight:800}
+.rating-stars{display:flex;gap:.4rem;margin-bottom:1.25rem}
+.star-btn{font-size:1.6rem;background:none;border:none;opacity:.3;transition:all .2s;cursor:pointer}
+.star-btn.lit{opacity:1}
+.star-btn:hover{transform:scale(1.1)}
+.payment-method-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.25rem}
+.pm-btn{
+  padding:.65rem .5rem;border:1.5px solid var(--border);border-radius:10px;
+  background:var(--surface2);color:var(--text2);font-size:.8rem;font-weight:600;
+  text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:.25rem;
+}
+.pm-btn:hover,.pm-btn.sel{border-color:var(--accent);color:var(--accent);background:rgba(245,166,35,0.07)}
+.pm-icon{font-size:1.3rem}
+.order-summary{background:var(--surface2);border-radius:10px;padding:1.25rem;margin-bottom:1.25rem}
+.os-row{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.85rem}
+.os-row.total{font-weight:800;font-size:1rem;color:var(--text);border-top:1px solid var(--border);padding-top:.65rem;margin-top:.35rem}
+.os-row .label{color:var(--text2)}
+.os-row .val{color:var(--text)}
+.pay-btn{
+  width:100%;padding:.95rem;
+  background:linear-gradient(135deg,var(--accent),#e8921a);
+  color:#000;border:none;border-radius:12px;
+  font-size:1rem;font-weight:800;letter-spacing:.01em;
+  transition:all .2s;
+}
+.pay-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,166,35,0.4)}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.75rem;font-size:.75rem;color:var(--text3)}
+
+/* Payment success */
+.pay-success{display:none;text-align:center;padding:2rem}
+.pay-success.active{display:block;animation:mslideup .4s ease}
+.pay-success-icon{font-size:4rem;display:block;margin-bottom:1rem}
+.pay-success h2{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;margin-bottom:.5rem}
+.pay-success p{color:var(--text2);font-size:.9rem;line-height:1.6;margin-bottom:1.5rem}
+.receipt-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;padding:1rem;text-align:left;margin-bottom:1.5rem;
+}
+.receipt-row{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.4rem}
+.receipt-row .rl{color:var(--text2)}
+.receipt-row .rv{color:var(--text);font-weight:600}
+.restart-btn{
+  padding:.75rem 2rem;background:var(--surface2);border:1.5px solid var(--border2);
+  color:var(--text);border-radius:12px;font-size:.9rem;font-weight:700;
+  transition:all .2s;
+}
+.restart-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ MISC ═══ */
+.page-fade{animation:pfade .3s ease}
+@keyframes pfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tag-selected{color:var(--green);font-weight:700}
+.info-note{
+  display:flex;align-items:flex-start;gap:.6rem;
+  background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);
+  border-radius:8px;padding:.75rem 1rem;font-size:.82rem;color:#93c5fd;
+  margin-bottom:1.25rem;line-height:1.5;
+}
+.info-note .ni{flex-shrink:0;font-size:1rem}
+
+/* Responsive */
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;padding:4rem 1.25rem 3rem}
+  .hero-visual{display:none}
+  .strip-inner{grid-template-columns:1fr 1fr}
+  .subjects-grid{grid-template-columns:repeat(2,1fr)}
+  .tutors-grid{grid-template-columns:1fr}
+  .payment-layout{grid-template-columns:1fr}
+  .call-body{grid-template-columns:1fr}
+  .call-sidebar{display:none}
+  .landing-nav{padding:1rem 1.25rem}
+  .hero h1{font-size:2.2rem}
+  section{padding:3rem 1.25rem}
+}
+@media(max-width:550px){
+  .subjects-grid{grid-template-columns:1fr}
+  .progress-steps{gap:0}
+  .p-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     LANDING PAGE
+════════════════════════════════ -->
+<div id="landingPage">
+  <nav class="landing-nav">
+    <div class="logo">StudySprint</div>
+    <nav class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#pricing">Pricing</a>
+      <button class="btn-login" onclick="openAuth('login')">Log In</button>
+      <button class="btn-cta" onclick="openAuth('signup')">Get Help Now →</button>
+    </nav>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow"><span class="live-dot"></span>&nbsp;500+ experts online right now</div>
+      <h1>Stuck on a problem<br>at <span class="highlight">2 AM?</span></h1>
+      <p class="hero-sub">StudySprint connects you with verified subject experts in minutes. Micro-sessions from 10–30 minutes. Pay only for what you use. No scheduling, no commitments.</p>
+      <div class="hero-actions">
+        <button class="btn-cta" onclick="openAuth('signup')" style="font-size:.95rem;padding:.8rem 1.75rem">🚀 Start a Session</button>
+        <button class="btn-login" onclick="openAuth('login')" style="font-size:.95rem;padding:.8rem 1.5rem">Log In</button>
+      </div>
+      <div class="hero-social-proof">
+        <div class="avatars">
+          <span>AK</span><span>RS</span><span>MP</span><span>TJ</span><span>+</span>
+        </div>
+        <div class="proof-text"><strong>4,800+ students</strong> got help this week<br>Avg. connect time: <strong>2 minutes</strong></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div style="position:relative">
+        <div class="app-preview">
+          <div class="app-topbar">
+            <div class="tbar-dots"><span></span><span></span><span></span></div>
+            <div class="tbar-url">studysprint.app/session</div>
+          </div>
+          <div class="app-content">
+            <div class="app-section-label">Select subject</div>
+            <div class="app-chips">
+              <div class="app-chip on">📐 Mathematics</div>
+              <div class="app-chip">⚛️ Physics</div>
+              <div class="app-chip">🧪 Chemistry</div>
+              <div class="app-chip">💻 CS</div>
+            </div>
+            <div class="app-doubt">
+              <strong>📸 Doubt posted</strong>
+              "Prove that lim(x→0) sin(x)/x = 1 using the squeeze theorem."
+            </div>
+            <button class="app-connect-btn">⚡ Connect to Expert</button>
+            <div class="app-tutor-row">
+              <div class="tutor-av g1">RK</div>
+              <div class="tutor-info"><strong>Rohit Kumar · IIT Bombay</strong><span>🟢 Available now · Maths</span></div>
+              <span class="tutor-rating">★ 4.9</span>
+            </div>
+            <div class="app-tutor-row" style="margin-top:.4rem">
+              <div class="tutor-av g2">AS</div>
+              <div class="tutor-info"><strong>Ananya Singh · BITS Pilani</strong><span>🟢 Available now · Maths</span></div>
+              <span class="tutor-rating">★ 4.8</span>
+            </div>
+          </div>
+        </div>
+        <div class="float-badge fb1"><span class="fb-dot"></span>2 min avg. connect</div>
+        <div class="float-badge fb2">🎓 Verified IIT/NIT experts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE STRIP -->
+  <div class="feature-strip" id="how-it-works">
+    <div class="strip-inner">
+      <div class="strip-item"><div class="strip-icon">⚡</div><div><h4>Instant Connection</h4><p>Get connected to a verified expert in under 2 minutes, day or night.</p></div></div>
+      <div class="strip-item"><div class="strip-icon">🕐</div><div><h4>Micro-Sessions</h4><p>10–30 minute focused sessions. Resolve exactly what you need.</p></div></div>
+      <div class="strip-item"><div class="strip-icon">🎓</div><div><h4>Verified Experts</h4><p>IIT, NIT, BITS graduates with proven teaching records and ratings.</p></div></div>
+      <div class="strip-item"><div class="strip-icon">💳</div><div><h4>Pay Per Use</h4><p>No subscriptions required. Pay only for the session you take.</p></div></div>
+    </div>
+  </div>
+</div><!-- end landing -->
+
+<!-- ════════════════════════════════
+     AUTH MODAL
+════════════════════════════════ -->
+<div class="modal-backdrop" id="authModal">
+  <div class="auth-modal">
+    <button class="close-btn" onclick="closeAuth()">✕</button>
+    <h2>Welcome to <span style="color:var(--accent)">StudySprint</span></h2>
+    <p class="auth-sub">Expert help, anytime you need it.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Log In</button>
+      <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="authError" class="auth-error"></div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+      <button class="submit-btn" onclick="doLogin()">Log In →</button>
+      <div class="switch-auth">New here? <a onclick="switchTab('signup')">Create an account</a></div>
+      <div style="margin-top:.85rem;padding:.75rem;background:var(--surface2);border-radius:8px;font-size:.78rem;color:var(--text2)">
+        <strong style="color:var(--text)">Demo accounts:</strong><br>
+        priya@example.com / pass123<br>arjun@example.com / pass123<br>neha@example.com / pass123
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+        <div class="form-group"><label>First Name</label><input type="text" id="signupFirst" placeholder="Priya"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="signupLast" placeholder="Sharma"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="you@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signupPass" placeholder="Min 6 characters"></div>
+      <div class="form-group"><label>I am a</label>
+        <select id="signupRole">
+          <option value="school">School Student (Class 9–12)</option>
+          <option value="college">College Student</option>
+          <option value="competitive">Competitive Exam Aspirant</option>
+          <option value="distance">Distance / Online Learner</option>
+        </select>
+      </div>
+      <button class="submit-btn" onclick="doSignup()">Create Account →</button>
+      <div class="switch-auth">Already have an account? <a onclick="switchTab('login')">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     MAIN APP
+════════════════════════════════ -->
+<div id="appPage">
+  <!-- App nav -->
+  <div class="app-nav">
+    <div class="logo">StudySprint</div>
+    <div class="user-pill">
+      <div class="user-av" id="userAv">P</div>
+      <span id="userNameDisplay">Priya</span>
+      <button class="logout-btn" onclick="doLogout()">Log out</button>
+    </div>
+  </div>
+
+  <!-- Progress steps -->
+  <div class="progress-bar">
+    <div class="progress-inner">
+      <div class="progress-steps">
+        <div class="p-step active" id="pstep1">
+          <div class="p-num">1</div>
+          <span class="p-label">Subject</span>
+        </div>
+        <div class="p-step" id="pstep2">
+          <div class="p-num">2</div>
+          <span class="p-label">Post Doubt</span>
+        </div>
+        <div class="p-step" id="pstep3">
+          <div class="p-num">3</div>
+          <span class="p-label">Connect</span>
+        </div>
+        <div class="p-step" id="pstep4">
+          <div class="p-num">4</div>
+          <span class="p-label">Payment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="app-content-area">
+
+    <!-- ── TAB 1: SUBJECT SELECTION ── -->
+    <div id="tab1" class="page-fade">
+      <div class="section-heading">
+        <h2>What do you need help with?</h2>
+        <p>Choose a subject to get matched with the right expert. All subjects are available 24/7.</p>
+      </div>
+      <div class="subjects-grid" id="subjectsGrid">
+        <!-- Rendered by JS -->
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="next-btn" id="subjectNextBtn" onclick="goToTab(2)" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── TAB 2: POST DOUBT ── -->
+    <div id="tab2" style="display:none" class="page-fade">
+      <div class="section-heading">
+        <h2>Describe your doubt</h2>
+        <p>Be as specific as possible. Our expert will read this before joining the call.</p>
+      </div>
+      <div id="selectedSubjectChip"></div>
+
+      <div class="doubt-form-card">
+        <h3>Session Type</h3>
+        <div class="doubt-type-row">
+          <button class="dtype-btn sel" onclick="selectDtype(this,'text')"><span class="dtype-icon">💬</span>Text Chat</button>
+          <button class="dtype-btn" onclick="selectDtype(this,'audio')"><span class="dtype-icon">🎙️</span>Audio Call</button>
+          <button class="dtype-btn" onclick="selectDtype(this,'video')"><span class="dtype-icon">📹</span>Video + Board</button>
+        </div>
+        <h3 style="margin-bottom:.85rem">Session Duration</h3>
+        <div class="doubt-type-row" id="durationRow">
+          <button class="dtype-btn" onclick="selectDuration(this,10,199)"><span class="dtype-icon">⏱️</span><strong>10 min</strong><small style="color:var(--text2)">₹199</small></button>
+          <button class="dtype-btn sel" onclick="selectDuration(this,20,299)"><span class="dtype-icon">⏱️</span><strong>20 min</strong><small style="color:var(--text2)">₹299</small></button>
+          <button class="dtype-btn" onclick="selectDuration(this,30,399)"><span class="dtype-icon">⏱️</span><strong>30 min</strong><small style="color:var(--text2)">₹399</small></button>
+        </div>
+      </div>
+
+      <div class="doubt-form-card">
+        <h3>Your Doubt</h3>
+        <div class="form-group">
+          <label>Topic / Chapter</label>
+          <input type="text" id="doubtTopic" placeholder="e.g. Integration, Kinematics, Organic Chemistry…">
+        </div>
+        <div class="form-group">
+          <label>Describe the problem</label>
+          <textarea id="doubtText" rows="5" maxlength="500" placeholder="Explain what you're stuck on. The more detail, the better…" oninput="updateCharCount()"></textarea>
+          <div class="char-count"><span id="charCount">0</span> / 500</div>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <div class="priority-row">
+            <button class="prio-btn" onclick="selectPriority(this,'normal')">Normal</button>
+            <button class="prio-btn sel" onclick="selectPriority(this,'high')">High</button>
+            <button class="prio-btn urgent" onclick="selectPriority(this,'urgent')">🔥 Exam Tonight</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="doubt-form-card">
+        <h3>Attach an Image <span style="font-size:.75rem;color:var(--text3);font-weight:400">(optional)</span></h3>
+        <div class="image-upload-area" onclick="document.getElementById('imgInput').click()">
+          <span class="upload-icon">📸</span>
+          <p>Click to attach a photo of your textbook or notes</p>
+          <span>PNG, JPG up to 10MB</span>
+          <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+        </div>
+        <div class="uploaded-preview" id="uploadedPreview"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="next-btn" style="background:var(--surface2);color:var(--text);border:1.5px solid var(--border2);box-shadow:none" onclick="goToTab(1)">← Back</button>
+        <button class="next-btn" id="doubtNextBtn" onclick="goToTab(3)">Find Experts →</button>
+      </div>
+    </div>
+
+    <!-- ── TAB 3: TUTOR CONNECTION ── -->
+    <div id="tab3" style="display:none" class="page-fade">
+      <div class="section-heading">
+        <h2>Available Experts</h2>
+        <p>All tutors are verified and rated. Select one to start your session.</p>
+      </div>
+      <div class="info-note"><span class="ni">💡</span><span>Showing experts available now for <strong id="tab3SubjectLabel">your subject</strong>. Green dot = available immediately. Amber = finishing another session (5–10 min).</span></div>
+      <div class="tutors-toolbar">
+        <input type="text" class="search-input" placeholder="🔍 Search by name, college, expertise…" oninput="filterTutors(this.value)">
+        <select class="filter-select" onchange="filterByRating(this.value)" id="ratingFilter">
+          <option value="all">All Ratings</option>
+          <option value="4.9">★ 4.9+</option>
+          <option value="4.7">★ 4.7+</option>
+          <option value="4.5">★ 4.5+</option>
+        </select>
+        <select class="filter-select" onchange="filterByStatus(this.value)" id="statusFilter">
+          <option value="all">All Status</option>
+          <option value="online">Available Now</option>
+          <option value="busy">Finishing Soon</option>
+        </select>
+      </div>
+      <div class="tutors-grid" id="tutorsGrid"><!-- JS --></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem">
+        <button class="next-btn" style="background:var(--surface2);color:var(--text);border:1.5px solid var(--border2);box-shadow:none" onclick="goToTab(2)">← Back</button>
+        <button class="next-btn" id="tutorNextBtn" onclick="startCall()" disabled>🔴 Start Call →</button>
+      </div>
+    </div>
+
+    <!-- ── TAB 4: PAYMENT ── -->
+    <div id="tab4" style="display:none" class="page-fade">
+      <div class="section-heading">
+        <h2>Rate & Pay</h2>
+        <p>Your session is complete. Rate your experience and complete the payment.</p>
+      </div>
+      <div id="paymentContent">
+        <div class="payment-layout">
+          <div>
+            <div class="payment-card">
+              <h3>📋 Session Summary</h3>
+              <div class="session-summary-row"><span class="sr-label">Subject</span><span class="sr-value" id="ps-subject">—</span></div>
+              <div class="session-summary-row"><span class="sr-label">Tutor</span><span class="sr-value" id="ps-tutor">—</span></div>
+              <div class="session-summary-row"><span class="sr-label">Duration</span><span class="sr-value" id="ps-duration">—</span></div>
+              <div class="session-summary-row" style="border:none;margin-bottom:0;padding-bottom:0"><span class="sr-label">Session Type</span><span class="sr-value" id="ps-type">—</span></div>
+            </div>
+
+            <div class="payment-card" style="margin-top:1rem">
+              <h3>⭐ Rate Your Tutor</h3>
+              <p style="font-size:.85rem;color:var(--text2);margin-bottom:.85rem">How was your experience with <strong id="rateNameLabel">your tutor</strong>?</p>
+              <div class="rating-stars" id="ratingStars">
+                <button class="star-btn" onclick="setRating(1)">★</button>
+                <button class="star-btn" onclick="setRating(2)">★</button>
+                <button class="star-btn" onclick="setRating(3)">★</button>
+                <button class="star-btn" onclick="setRating(4)">★</button>
+                <button class="star-btn" onclick="setRating(5)">★</button>
+              </div>
+              <div class="form-group">
+                <label>Leave a Comment (optional)</label>
+                <textarea id="reviewText" rows="3" placeholder="Excellent explanation of the squeeze theorem. Very patient…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="payment-card">
+              <h3>💳 Payment</h3>
+              <div class="order-summary">
+                <div class="os-row"><span class="label">Session fee</span><span class="val" id="os-fee">₹299</span></div>
+                <div class="os-row"><span class="label">Platform fee (5%)</span><span class="val" id="os-pfee">₹15</span></div>
+                <div class="os-row"><span class="label">GST (18%)</span><span class="val" id="os-gst">₹54</span></div>
+                <div class="os-row total"><span class="label">Total</span><span class="val" id="os-total" style="color:var(--accent)">₹368</span></div>
+              </div>
+              <p style="font-size:.78rem;color:var(--text3);margin-bottom:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Payment Method</p>
+              <div class="payment-method-row">
+                <button class="pm-btn sel" onclick="selectPM(this)"><span class="pm-icon">📱</span>UPI</button>
+                <button class="pm-btn" onclick="selectPM(this)"><span class="pm-icon">💳</span>Card</button>
+                <button class="pm-btn" onclick="selectPM(this)"><span class="pm-icon">🏦</span>Net Banking</button>
+              </div>
+              <div id="upiInput" class="form-group"><label>UPI ID</label><input type="text" placeholder="yourname@upi" id="upiId"></div>
+              <button class="pay-btn" onclick="processPayment()">Pay <span id="pay-total-btn">₹368</span> →</button>
+              <div class="secure-note">🔒 Secured by Razorpay · 256-bit encryption</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Success -->
+      <div class="pay-success" id="paySuccess">
+        <span class="pay-success-icon">🎉</span>
+        <h2>Session Complete!</h2>
+        <p>Payment successful. Your session recording and notes have been saved to your account.</p>
+        <div class="receipt-card" id="receiptCard"></div>
+        <button class="restart-btn" onclick="startNewSession()">+ Start a New Session</button>
+      </div>
+    </div>
+
+  </div><!-- end app-content-area -->
+</div><!-- end appPage -->
+
+<!-- ════════════════════════════════
+     CALL SCREEN
+════════════════════════════════ -->
+<div id="callScreen">
+  <div class="call-header">
+    <div class="call-title">🔴 Live Session — <span id="callTitleTutor">—</span></div>
+    <div class="call-timer" id="callTimer">00:00</div>
+  </div>
+  <div class="call-body">
+    <div class="call-main" id="callMain">
+      <!-- Connecting overlay -->
+      <div class="connecting-overlay" id="connectingOverlay">
+        <div class="spinner"></div>
+        <h3>Connecting you to <span id="connectingName">—</span>…</h3>
+        <p>Please wait, setting up your secure session</p>
+      </div>
+      <!-- Tutor "video" -->
+      <div class="tutor-video-area" id="tutorVideoArea" style="display:none">
+        <div class="tutor-video-avatar" id="callTutorAv" style="background:linear-gradient(135deg,#f093fb,#f5576c)">RK</div>
+        <div class="tutor-video-name" id="callTutorName">—</div>
+        <div class="tutor-video-status" id="callTutorSub">—</div>
+      </div>
+      <!-- Self view -->
+      <div class="self-video">😊</div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="call-sidebar">
+      <div class="call-sidebar-tabs">
+        <button class="cst active" onclick="switchCallTab(this,'doubt')">📋 Doubt</button>
+        <button class="cst" onclick="switchCallTab(this,'chat')">💬 Chat</button>
+        <button class="cst" onclick="switchCallTab(this,'whiteboard')">🖊️ Board</button>
+      </div>
+
+      <!-- Doubt panel -->
+      <div class="sidebar-panel active" id="panel-doubt">
+        <div class="doubt-display-card">
+          <h4>Subject</h4>
+          <p id="call-subject-display">—</p>
+        </div>
+        <div class="doubt-display-card">
+          <h4>Your Doubt</h4>
+          <p id="call-doubt-display">—</p>
+        </div>
+        <div class="doubt-display-card">
+          <h4>Topic</h4>
+          <p id="call-topic-display">—</p>
+        </div>
+        <div class="doubt-display-card" style="background:rgba(34,197,94,0.06);border-color:rgba(34,197,94,0.2)">
+          <h4 style="color:var(--green)">Tutor Note</h4>
+          <p id="call-tutor-note" style="color:var(--text)">Your tutor will add notes here during the session.</p>
+        </div>
+      </div>
+
+      <!-- Chat panel -->
+      <div class="sidebar-panel" id="panel-chat">
+        <div class="chat-messages" id="chatMessages"></div>
+      </div>
+
+      <!-- Whiteboard panel -->
+      <div class="sidebar-panel" id="panel-whiteboard">
+        <div class="wb-tools">
+          <button class="wb-tool sel" id="wbPen" onclick="setWbTool('pen',this)">✏️ Pen</button>
+          <button class="wb-tool" id="wbEraser" onclick="setWbTool('eraser',this)">🧹 Erase</button>
+          <button class="wb-tool" id="wbLine" onclick="setWbTool('line',this)">📏 Line</button>
+          <button class="wb-tool" onclick="clearWb()">🗑️ Clear</button>
+        </div>
+        <div class="color-picker-row" id="colorPickers"></div>
+        <canvas id="whiteboardCanvas" width="280" height="220"></canvas>
+      </div>
+
+      <!-- Chat input always visible -->
+      <div class="chat-input-row" id="chatInputRow" style="display:none">
+        <input class="chat-input" id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send-btn" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="call-controls">
+    <div class="ctrl-item">
+      <button class="ctrl-btn default" id="micBtn" onclick="toggleMic()" title="Mute/Unmute">🎙️</button>
+      <span class="ctrl-label">Mute</span>
+    </div>
+    <div class="ctrl-item">
+      <button class="ctrl-btn default" id="camBtn" onclick="toggleCam()" title="Camera">📹</button>
+      <span class="ctrl-label">Camera</span>
+    </div>
+    <div class="ctrl-item">
+      <button class="ctrl-btn default" onclick="toggleSidebar()" title="Chat">💬</button>
+      <span class="ctrl-label">Chat</span>
+    </div>
+    <div class="ctrl-item">
+      <button class="ctrl-btn end" onclick="endCall()" title="End Call">📵</button>
+      <span class="ctrl-label" style="color:var(--red)">End</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════ -->
+<script>
+/* ─────────────────────────────────
+   STUDENT DATABASE (synthetic)
+───────────────────────────────── */
+const STUDENTS = [
+  {id:'s1',email:'priya@example.com',password:'pass123',firstName:'Priya',lastName:'Sharma',role:'college',joinDate:'Jan 2026',sessions:12},
+  {id:'s2',email:'arjun@example.com',password:'pass123',firstName:'Arjun',lastName:'Mehta',role:'competitive',joinDate:'Nov 2025',sessions:28},
+  {id:'s3',email:'neha@example.com',password:'pass123',firstName:'Neha',lastName:'Patel',role:'school',joinDate:'Feb 2026',sessions:5},
+  {id:'s4',email:'rohan@example.com',password:'pass123',firstName:'Rohan',lastName:'Iyer',role:'college',joinDate:'Dec 2025',sessions:17},
+];
+
+/* ─────────────────────────────────
+   TUTOR DATABASE (synthetic)
+───────────────────────────────── */
+const TUTORS = [
+  {id:'t1',name:'Rohit Kumar',initials:'RK',college:'IIT Bombay',degree:'B.Tech CSE, 2022',rating:4.9,sessions:412,students:289,badge:['verified','top','jee'],subjects:['Mathematics','Physics','JEE Maths','JEE Physics'],status:'online',responseTime:'< 1 min',price:{10:199,20:299,30:399},bio:'IIT Bombay graduate specialising in JEE Maths. 4+ years teaching experience. Cleared JEE Advanced AIR 234.',gradient:'linear-gradient(135deg,#f093fb,#f5576c)',note:''},
+  {id:'t2',name:'Ananya Singh',initials:'AS',college:'BITS Pilani',degree:'B.E. Mathematics, 2021',rating:4.9,sessions:387,students:251,badge:['verified','top'],subjects:['Mathematics','Accountancy','Economics','CA Foundation'],status:'online',responseTime:'< 2 min',price:{10:199,20:299,30:399},bio:'BITS Pilani gold medalist in Mathematics. Expert in calculus, algebra, and financial maths. CA Foundation coach.',gradient:'linear-gradient(135deg,#4facfe,#00f2fe)',note:''},
+  {id:'t3',name:'Vikram Nair',initials:'VN',college:'IIT Madras',degree:'M.Tech Physics, 2023',rating:4.8,sessions:298,students:178,badge:['verified','neet','fast'],subjects:['Physics','Chemistry','NEET Physics','NEET Chemistry'],status:'online',responseTime:'< 2 min',price:{10:199,20:299,30:399},bio:'IIT Madras postgraduate. NEET faculty for 3 years. Specialises in wave optics, thermodynamics, and organic chemistry.',gradient:'linear-gradient(135deg,#43e97b,#38f9d7)',note:''},
+  {id:'t4',name:'Shreya Banerjee',initials:'SB',college:'NIT Trichy',degree:'B.Tech CS, 2020',rating:4.8,sessions:501,students:334,badge:['verified','top'],subjects:['Computer Science','Data Structures','Python','Java'],status:'online',responseTime:'< 1 min',price:{10:199,20:299,30:399},bio:'NIT Trichy alum, currently SDE at a tech startup. Teaches CS theory, DSA, and competitive programming fundamentals.',gradient:'linear-gradient(135deg,#fa709a,#fee140)',note:''},
+  {id:'t5',name:'Aditya Joshi',initials:'AJ',college:'IIT Delhi',degree:'B.Tech Chemical Engg, 2022',rating:4.7,sessions:223,students:155,badge:['verified','neet'],subjects:['Chemistry','Organic Chemistry','Physical Chemistry','NEET Chemistry'],status:'busy',responseTime:'~8 min',price:{10:199,20:299,30:399},bio:'IIT Delhi graduate with deep expertise in organic mechanisms and named reactions. NEET AIR 89.',gradient:'linear-gradient(135deg,#a18cd1,#fbc2eb)',note:''},
+  {id:'t6',name:'Pooja Reddy',initials:'PR',college:'BITS Hyderabad',degree:'B.E. Electronics, 2021',rating:4.7,sessions:176,students:124,badge:['verified'],subjects:['Physics','Mathematics','Electronics','Engineering Maths'],status:'online',responseTime:'< 3 min',price:{10:199,20:299,30:399},bio:'BITS Hyderabad Electronics grad. Strong in circuit theory, electromagnetism, and engineering maths for B.Tech students.',gradient:'linear-gradient(135deg,#ffecd2,#fcb69f)',note:''},
+  {id:'t7',name:'Karan Malhotra',initials:'KM',college:'IIM Ahmedabad',degree:'MBA, 2022',rating:4.8,sessions:289,students:198,badge:['verified','top'],subjects:['Accountancy','Economics','Business Studies','CA Foundation'],status:'online',responseTime:'< 2 min',price:{10:199,20:299,30:399},bio:'IIM-A MBA with CA background. Specialises in financial accounting, micro/macroeconomics, and CA Foundation coaching.',gradient:'linear-gradient(135deg,#667eea,#764ba2)',note:''},
+  {id:'t8',name:'Meera Iyer',initials:'MI',college:'St. Stephens, Delhi',degree:'M.Sc Mathematics, 2021',rating:4.6,sessions:143,students:98,badge:['verified','fast'],subjects:['Mathematics','Statistics','Biology','English Literature'],status:'busy',responseTime:'~12 min',price:{10:149,20:249,30:349},bio:'Pure mathematics postgraduate with a knack for making abstract concepts approachable. Also coaches English literature.',gradient:'linear-gradient(135deg,#96fbc4,#f9f586)',note:''},
+  {id:'t9',name:'Rahul Gupta',initials:'RG',college:'IIT Kanpur',degree:'B.Tech Physics, 2023',rating:4.9,sessions:89,students:67,badge:['verified','jee','fast'],subjects:['Physics','JEE Physics','Mathematics','JEE Maths'],status:'online',responseTime:'< 1 min',price:{10:199,20:299,30:399},bio:'Recent IIT Kanpur graduate. JEE Advanced AIR 112. Excellent at breaking down electromagnetism and modern physics.',gradient:'linear-gradient(135deg,#30cfd0,#330867)',note:''},
+  {id:'t10',name:'Divya Kapoor',initials:'DK',college:'AIIMS Delhi',degree:'MBBS (Final Year)',rating:4.8,sessions:211,students:153,badge:['verified','neet'],subjects:['Biology','NEET Biology','Chemistry','NEET Chemistry'],status:'online',responseTime:'< 2 min',price:{10:199,20:299,30:399},bio:'AIIMS Delhi MBBS student. Scored 715/720 in NEET. Exceptional at human physiology, genetics, and ecology.',gradient:'linear-gradient(135deg,#f77062,#fe5196)',note:''},
+];
+
+/* ─────────────────────────────────
+   SUBJECTS DATABASE
+───────────────────────────────── */
+const SUBJECTS = [
+  {id:'math',name:'Mathematics',icon:'📐',meta:'Calculus, Algebra, Trigonometry',tag:'HOT',tagType:'hot',experts:6},
+  {id:'phys',name:'Physics',icon:'⚛️',meta:'Mechanics, Optics, Electromagnetism',tag:'HOT',tagType:'hot',experts:5},
+  {id:'chem',name:'Chemistry',icon:'🧪',meta:'Organic, Physical, Inorganic',tag:'Popular',tagType:'',experts:4},
+  {id:'cs',name:'Computer Science',icon:'💻',meta:'DSA, Python, Java, Algorithms',tag:'NEW',tagType:'new',experts:2},
+  {id:'acc',name:'Accountancy',icon:'📊',meta:'Financial Accounting, CA Foundation',tag:'Popular',tagType:'',experts:3},
+  {id:'bio',name:'Biology',icon:'🧬',meta:'NEET, Physiology, Genetics, Ecology',tag:'HOT',tagType:'hot',experts:3},
+  {id:'eco',name:'Economics',icon:'📈',meta:'Micro, Macro, Indian Economy',tag:'',tagType:'',experts:2},
+  {id:'engl',name:'English Literature',icon:'📝',meta:'Essays, Poetry, Grammar',tag:'NEW',tagType:'new',experts:1},
+  {id:'jee-m',name:'JEE Mathematics',icon:'🎓',meta:'Advanced Maths for JEE Main/Adv',tag:'HOT',tagType:'hot',experts:3},
+  {id:'jee-p',name:'JEE Physics',icon:'🔭',meta:'Conceptual + Numerical for JEE',tag:'HOT',tagType:'hot',experts:3},
+  {id:'neet-b',name:'NEET Biology',icon:'🔬',meta:'Full NEET Bio with AIIMS expert',tag:'HOT',tagType:'hot',experts:2},
+  {id:'neet-c',name:'NEET Chemistry',icon:'⚗️',meta:'Organic + Inorganic for NEET',tag:'',tagType:'',experts:2},
+];
+
+/* ─────────────────────────────────
+   APP STATE
+───────────────────────────────── */
+let state = {
+  currentUser: null,
+  currentTab: 1,
+  selectedSubject: null,
+  selectedDtype: 'text',
+  selectedDuration: 20,
+  selectedPrice: 299,
+  selectedTutor: null,
+  priority: 'high',
+  uploadedImages: [],
+  rating: 0,
+  selectedPM: 'UPI',
+  callStartTime: null,
+  callTimerInterval: null,
+  chatMessages: [],
+  wbTool: 'pen',
+  wbColor: '#1e293b',
+  isDrawing: false,
+  lastX: 0,
+  lastY: 0,
+  micOn: true,
+  camOn: true,
+};
+
+/* ─────────────────────────────────
+   AUTH
+───────────────────────────────── */
+function openAuth(tab){
+  document.getElementById('authModal').classList.add('open');
+  switchTab(tab);
+}
+function closeAuth(){
+  document.getElementById('authModal').classList.remove('open');
+  clearAuthError();
+}
+function switchTab(tab){
+  document.getElementById('loginForm').style.display = tab==='login'?'block':'none';
+  document.getElementById('signupForm').style.display = tab==='signup'?'block':'none';
+  document.getElementById('loginTab').classList.toggle('active',tab==='login');
+  document.getElementById('signupTab').classList.toggle('active',tab==='signup');
+  clearAuthError();
+}
+function showAuthError(msg){
+  const el = document.getElementById('authError');
+  el.textContent = msg; el.style.display='block';
+}
+function clearAuthError(){
+  document.getElementById('authError').style.display='none';
+}
+function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const user = STUDENTS.find(s=>s.email===email && s.password===pass);
+  if(!user){showAuthError('Incorrect email or password. Try the demo accounts below.');return;}
+  loginSuccess(user);
+}
+function doSignup(){
+  const first = document.getElementById('signupFirst').value.trim();
+  const last = document.getElementById('signupLast').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPass').value;
+  const role = document.getElementById('signupRole').value;
+  if(!first||!last||!email||!pass){showAuthError('Please fill in all fields.');return;}
+  if(pass.length<6){showAuthError('Password must be at least 6 characters.');return;}
+  if(STUDENTS.find(s=>s.email===email)){showAuthError('An account with this email already exists. Please log in.');return;}
+  const newUser={id:'s_new',email,password:pass,firstName:first,lastName:last,role,joinDate:'Apr 2026',sessions:0};
+  STUDENTS.push(newUser);
+  loginSuccess(newUser);
+}
+function loginSuccess(user){
+  state.currentUser = user;
+  closeAuth();
+  document.getElementById('landingPage').style.display='none';
+  document.getElementById('appPage').classList.add('active');
+  document.getElementById('userNameDisplay').textContent = user.firstName;
+  document.getElementById('userAv').textContent = user.firstName[0]+user.lastName[0];
+  renderSubjectsGrid();
+  goToTab(1);
+}
+function doLogout(){
+  state = {...state, currentUser:null, currentTab:1, selectedSubject:null, selectedTutor:null, rating:0, chatMessages:[]};
+  document.getElementById('appPage').classList.remove('active');
+  document.getElementById('landingPage').style.display='flex';
+  document.getElementById('landingPage').style.flexDirection='column';
+}
+
+/* ─────────────────────────────────
+   TAB NAVIGATION
+───────────────────────────────── */
+function goToTab(n){
+  if(n===3 && !validateDoubt()) return;
+  [1,2,3,4].forEach(i=>{
+    const el = document.getElementById('tab'+i);
+    if(el) el.style.display = i===n?'block':'none';
+    const ps = document.getElementById('pstep'+i);
+    if(ps){
+      ps.classList.remove('active','done');
+      if(i<n) ps.classList.add('done');
+      else if(i===n) ps.classList.add('active');
+    }
+  });
+  state.currentTab = n;
+  if(n===3) renderTutorsGrid();
+  if(n===4) populatePayment();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ─────────────────────────────────
+   TAB 1: SUBJECTS
+───────────────────────────────── */
+function renderSubjectsGrid(){
+  const grid = document.getElementById('subjectsGrid');
+  grid.innerHTML = SUBJECTS.map(s=>`
+    <div class="subject-card" id="subj-${s.id}" onclick="selectSubject('${s.id}')">
+      <span class="subj-icon">${s.icon}</span>
+      <div class="subj-name">${s.name}</div>
+      <div class="subj-meta">${s.meta}</div>
+      <div>
+        ${s.tag?`<span class="subj-tag ${s.tagType}">${s.tag}</span>`:''}
+        <span style="font-size:.72rem;color:var(--text3);margin-left:.35rem">${s.experts} experts online</span>
+      </div>
+    </div>
+  `).join('');
+}
+function selectSubject(id){
+  document.querySelectorAll('.subject-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('subj-'+id).classList.add('selected');
+  state.selectedSubject = SUBJECTS.find(s=>s.id===id);
+  document.getElementById('subjectNextBtn').disabled = false;
+}
+
+/* ─────────────────────────────────
+   TAB 2: DOUBT
+───────────────────────────────── */
+function selectDtype(btn, type){
+  document.querySelectorAll('.dtype-btn').forEach(b=>{
+    if(b.closest('#tab2 .doubt-form-card:first-child')) b.classList.remove('sel');
+  });
+  // Only remove sel from type row buttons
+  btn.parentElement.querySelectorAll('.dtype-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  state.selectedDtype = type;
+}
+function selectDuration(btn, mins, price){
+  document.getElementById('durationRow').querySelectorAll('.dtype-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  state.selectedDuration = mins;
+  state.selectedPrice = price;
+}
+function selectPriority(btn, p){
+  document.querySelectorAll('.prio-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  state.priority = p;
+}
+function updateCharCount(){
+  const t = document.getElementById('doubtText').value;
+  document.getElementById('charCount').textContent = t.length;
+}
+function handleImageUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  state.uploadedImages.push(file.name);
+  const prev = document.getElementById('uploadedPreview');
+  prev.style.display='flex';
+  prev.innerHTML += `<div class="preview-chip">📎 ${file.name} <button onclick="removeImage(this,'${file.name}')">✕</button></div>`;
+}
+function removeImage(btn, name){
+  state.uploadedImages = state.uploadedImages.filter(i=>i!==name);
+  btn.parentElement.remove();
+  if(!state.uploadedImages.length) document.getElementById('uploadedPreview').style.display='none';
+}
+function validateDoubt(){
+  const topic = document.getElementById('doubtTopic').value.trim();
+  const doubt = document.getElementById('doubtText').value.trim();
+  if(!topic){alert('Please enter a topic or chapter.');return false;}
+  if(doubt.length<10){alert('Please describe your doubt in at least 10 characters.');return false;}
+  return true;
+}
+// Populate subject chip in tab2
+function renderTab2Chip(){
+  if(!state.selectedSubject) return;
+  document.getElementById('selectedSubjectChip').innerHTML =
+    `<div class="selected-subject-chip">${state.selectedSubject.icon} ${state.selectedSubject.name} <span style="opacity:.6;font-size:.75rem;margin-left:.25rem">selected</span></div>`;
+}
+
+/* ─────────────────────────────────
+   TAB 3: TUTORS
+───────────────────────────────── */
+function getTutorsForSubject(){
+  if(!state.selectedSubject) return TUTORS;
+  const subName = state.selectedSubject.name;
+  return TUTORS.filter(t=>t.subjects.some(s=>s.toLowerCase().includes(subName.toLowerCase()) || subName.toLowerCase().includes(s.toLowerCase())));
+}
+let filteredTutors = [];
+function renderTutorsGrid(list){
+  if(!list) list = getTutorsForSubject();
+  if(!list.length) list = TUTORS.slice(0,6); // fallback
+  filteredTutors = list;
+  const subLabel = state.selectedSubject ? state.selectedSubject.name : 'your subject';
+  document.getElementById('tab3SubjectLabel').textContent = subLabel;
+  const grid = document.getElementById('tutorsGrid');
+  grid.innerHTML = list.map(t=>`
+    <div class="tutor-card" id="tc-${t.id}" onclick="selectTutor('${t.id}')">
+      <div class="tutor-card-header">
+        <div class="t-av" style="background:${t.gradient}">
+          ${t.initials}
+          <div class="online-ring ${t.status}"></div>
+        </div>
+        <div style="flex:1">
+          <div class="t-name">${t.name}</div>
+          <div class="t-degree">${t.college} · ${t.degree}</div>
+          <div class="t-status ${t.status}">${t.status==='online'?'🟢 Available now':t.status==='busy'?'🟡 Available in ~'+t.responseTime:'⚫ Offline'}</div>
+        </div>
+      </div>
+      <div class="tutor-badges">
+        ${t.badge.map(b=>`<span class="t-badge ${b}">${b.toUpperCase()}</span>`).join('')}
+      </div>
+      <div class="tutor-stats">
+        <div class="tstat"><div class="tv">★ ${t.rating}</div><div class="tl">Rating</div></div>
+        <div class="tstat"><div class="tv">${t.sessions}</div><div class="tl">Sessions</div></div>
+        <div class="tstat"><div class="tv">${t.responseTime}</div><div class="tl">Response</div></div>
+      </div>
+      <p style="font-size:.8rem;color:var(--text2);line-height:1.5;margin-bottom:.85rem">${t.bio}</p>
+      <div class="tutor-subjects">
+        ${t.subjects.map(s=>`<span class="ts-chip">${s}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+function selectTutor(id){
+  document.querySelectorAll('.tutor-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('tc-'+id).classList.add('selected');
+  state.selectedTutor = TUTORS.find(t=>t.id===id);
+  document.getElementById('tutorNextBtn').disabled = false;
+  document.getElementById('tutorNextBtn').textContent =
+    state.selectedTutor.status==='online'?'🔴 Start Call →':'🟡 Queue & Wait →';
+}
+function filterTutors(q){
+  q = q.toLowerCase();
+  const base = getTutorsForSubject();
+  renderTutorsGrid(q ? base.filter(t=>t.name.toLowerCase().includes(q)||t.college.toLowerCase().includes(q)||t.subjects.some(s=>s.toLowerCase().includes(q))) : base);
+}
+function filterByRating(val){
+  const base = getTutorsForSubject();
+  if(val==='all'){renderTutorsGrid(base);return;}
+  renderTutorsGrid(base.filter(t=>t.rating>=parseFloat(val)));
+}
+function filterByStatus(val){
+  const base = getTutorsForSubject();
+  if(val==='all'){renderTutorsGrid(base);return;}
+  renderTutorsGrid(base.filter(t=>t.status===val));
+}
+
+/* ─────────────────────────────────
+   CALL SCREEN
+───────────────────────────────── */
+function startCall(){
+  if(!state.selectedTutor) return;
+  const t = state.selectedTutor;
+  document.getElementById('callScreen').classList.add('active');
+  document.getElementById('callTitleTutor').textContent = t.name;
+  document.getElementById('connectingName').textContent = t.name;
+  document.getElementById('connectingOverlay').style.display='flex';
+  document.getElementById('tutorVideoArea').style.display='none';
+  // Populate sidebar doubt panel
+  document.getElementById('call-subject-display').textContent = state.selectedSubject ? state.selectedSubject.name : '—';
+  document.getElementById('call-doubt-display').textContent = document.getElementById('doubtText').value || '—';
+  document.getElementById('call-topic-display').textContent = document.getElementById('doubtTopic').value || '—';
+  // Tutor avatar in video area
+  document.getElementById('callTutorAv').textContent = t.initials;
+  document.getElementById('callTutorAv').style.background = t.gradient;
+  document.getElementById('callTutorName').textContent = t.name;
+  document.getElementById('callTutorSub').textContent = t.college + ' · ' + t.degree;
+  state.chatMessages = [];
+  document.getElementById('chatMessages').innerHTML='';
+  // Simulate connection delay
+  const delay = t.status==='online' ? 2500 : 6000;
+  setTimeout(()=>{
+    document.getElementById('connectingOverlay').style.display='none';
+    document.getElementById('tutorVideoArea').style.display='flex';
+    startCallTimer();
+    // Auto tutor note
+    setTimeout(()=>{
+      document.getElementById('call-tutor-note').textContent =
+        `Hi! I've read your doubt on "${document.getElementById('doubtTopic').value || 'this topic'}". Let me start by walking you through the core concept — feel free to ask anytime.`;
+    }, 3000);
+    // Simulate tutor chat after a bit
+    setTimeout(()=>{addChatMsg(t.name,'Hello! I can see your doubt. Give me a moment to set up the whiteboard.',true);},4000);
+    setTimeout(()=>{addChatMsg(t.name,'Ready to start! Shall we use the whiteboard or would you prefer I explain verbally first?',true);},9000);
+  }, delay);
+}
+function startCallTimer(){
+  state.callStartTime = Date.now();
+  state.callTimerInterval = setInterval(()=>{
+    const elapsed = Math.floor((Date.now()-state.callStartTime)/1000);
+    const m = String(Math.floor(elapsed/60)).padStart(2,'0');
+    const s = String(elapsed%60).padStart(2,'0');
+    document.getElementById('callTimer').textContent = m+':'+s;
+    // Warning at 80% of session
+    if(elapsed === state.selectedDuration*60*0.8){
+      addChatMsg('System',`⚠️ ${Math.floor(state.selectedDuration*0.2)} minutes remaining in your session.`,true);
+    }
+  },1000);
+}
+function endCall(){
+  if(!confirm('End the session now?')) return;
+  clearInterval(state.callTimerInterval);
+  document.getElementById('callScreen').classList.remove('active');
+  goToTab(4);
+}
+function toggleMic(){
+  state.micOn = !state.micOn;
+  document.getElementById('micBtn').textContent = state.micOn?'🎙️':'🔇';
+  document.getElementById('micBtn').className = 'ctrl-btn '+(state.micOn?'default':'off');
+}
+function toggleCam(){
+  state.camOn = !state.camOn;
+  document.getElementById('camBtn').textContent = state.camOn?'📹':'🚫';
+  document.getElementById('camBtn').className = 'ctrl-btn '+(state.camOn?'default':'off');
+}
+function toggleSidebar(){
+  const sb = document.querySelector('.call-sidebar');
+  sb.style.display = sb.style.display==='none'?'flex':'none';
+}
+function switchCallTab(btn, panel){
+  document.querySelectorAll('.cst').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.sidebar-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+panel).classList.add('active');
+  document.getElementById('chatInputRow').style.display = panel==='chat'?'flex':'none';
+}
+/* CHAT */
+function addChatMsg(sender, msg, isTutor){
+  const el = document.createElement('div');
+  el.className = 'chat-msg '+(isTutor?'tutor':'student');
+  el.innerHTML = `<div class="msg-sender">${sender}</div>${msg}`;
+  document.getElementById('chatMessages').appendChild(el);
+  el.scrollIntoView({behavior:'smooth'});
+  state.chatMessages.push({sender,msg,isTutor});
+}
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  const val = input.value.trim();
+  if(!val) return;
+  addChatMsg(state.currentUser.firstName, val, false);
+  input.value='';
+  // Simulate tutor reply
+  const replies=['Got it, let me explain that step more clearly.','Good question! Here\'s how to approach it…','Let me draw that on the whiteboard for you.','Yes, that\'s exactly right! Now try the next step.','Let\'s slow down — does the previous step make sense?'];
+  setTimeout(()=>{
+    addChatMsg(state.selectedTutor.name, replies[Math.floor(Math.random()*replies.length)], true);
+  }, 1200+Math.random()*1500);
+}
+
+/* WHITEBOARD */
+let wbCtx;
+function initWhiteboard(){
+  const canvas = document.getElementById('whiteboardCanvas');
+  wbCtx = canvas.getContext('2d');
+  wbCtx.lineCap='round';wbCtx.lineJoin='round';wbCtx.lineWidth=2;wbCtx.strokeStyle=state.wbColor;
+  // Color pickers
+  const colors=['#1e293b','#e84f2d','#3b82f6','#22c55e','#f5a623','#a855f7','#ffffff'];
+  const row = document.getElementById('colorPickers');
+  row.innerHTML = colors.map(c=>`<div class="cpick${c===state.wbColor?' active':''}" style="background:${c}" onclick="setWbColor('${c}',this)"></div>`).join('');
+  // Draw events
+  canvas.addEventListener('mousedown',e=>{state.isDrawing=true;[state.lastX,state.lastY]=getWbPos(e,canvas)});
+  canvas.addEventListener('mousemove',e=>{if(state.isDrawing)wbDraw(e,canvas)});
+  canvas.addEventListener('mouseup',()=>state.isDrawing=false);
+  canvas.addEventListener('mouseleave',()=>state.isDrawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();state.isDrawing=true;[state.lastX,state.lastY]=getWbPos(e.touches[0],canvas)},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();if(state.isDrawing)wbDraw(e.touches[0],canvas)},{passive:false});
+  canvas.addEventListener('touchend',()=>state.isDrawing=false);
+}
+function getWbPos(e,canvas){
+  const r=canvas.getBoundingClientRect();
+  return [e.clientX-r.left,e.clientY-r.top];
+}
+function wbDraw(e,canvas){
+  const [x,y]=getWbPos(e,canvas);
+  wbCtx.beginPath();
+  if(state.wbTool==='pen'||state.wbTool==='eraser'){
+    wbCtx.globalCompositeOperation=state.wbTool==='eraser'?'destination-out':'source-over';
+    wbCtx.lineWidth=state.wbTool==='eraser'?18:2;
+    wbCtx.strokeStyle=state.wbColor;
+    wbCtx.moveTo(state.lastX,state.lastY);
+    wbCtx.lineTo(x,y);
+    wbCtx.stroke();
+  }
+  [state.lastX,state.lastY]=[x,y];
+}
+function setWbTool(t,btn){
+  state.wbTool=t;
+  document.querySelectorAll('.wb-tool').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function setWbColor(c,el){
+  state.wbColor=c;
+  document.querySelectorAll('.cpick').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  if(wbCtx) wbCtx.strokeStyle=c;
+}
+function clearWb(){
+  if(wbCtx) wbCtx.clearRect(0,0,280,220);
+}
+document.addEventListener('DOMContentLoaded',initWhiteboard);
+
+/* ─────────────────────────────────
+   TAB 4: PAYMENT
+───────────────────────────────── */
+function populatePayment(){
+  const t = state.selectedTutor;
+  const elapsed = state.callStartTime ? Math.min(Math.ceil((Date.now()-state.callStartTime)/60000), state.selectedDuration) : state.selectedDuration;
+  document.getElementById('ps-subject').textContent = state.selectedSubject?.name || '—';
+  document.getElementById('ps-tutor').textContent = t?.name || '—';
+  document.getElementById('ps-duration').textContent = `${elapsed} minutes (of ${state.selectedDuration} min session)`;
+  document.getElementById('ps-type').textContent = state.selectedDtype.charAt(0).toUpperCase()+state.selectedDtype.slice(1);
+  document.getElementById('rateNameLabel').textContent = t?.name || 'your tutor';
+  const base = state.selectedPrice;
+  const pf = Math.round(base*0.05);
+  const gst = Math.round((base+pf)*0.18);
+  const total = base+pf+gst;
+  document.getElementById('os-fee').textContent='₹'+base;
+  document.getElementById('os-pfee').textContent='₹'+pf;
+  document.getElementById('os-gst').textContent='₹'+gst;
+  document.getElementById('os-total').textContent='₹'+total;
+  document.getElementById('pay-total-btn').textContent='₹'+total;
+  state._payTotal = total;
+  state._payBase = base;
+}
+function setRating(n){
+  state.rating = n;
+  document.querySelectorAll('.star-btn').forEach((b,i)=>b.classList.toggle('lit',i<n));
+}
+function selectPM(btn){
+  document.querySelectorAll('.pm-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  state.selectedPM = btn.querySelector('span.pm-icon').nextSibling.textContent.trim() || 'UPI';
+  document.getElementById('upiInput').style.display = btn.textContent.includes('UPI')?'block':'none';
+}
+function processPayment(){
+  if(state.rating===0){alert('Please rate your tutor before paying.');return;}
+  const pm = document.querySelector('.pm-btn.sel');
+  const pmName = pm ? pm.textContent.trim() : 'UPI';
+  if(pmName.includes('UPI')){
+    const upi = document.getElementById('upiId').value.trim();
+    if(!upi){alert('Please enter your UPI ID.');return;}
+    if(!upi.includes('@')){alert('Please enter a valid UPI ID (e.g. name@upi)');return;}
+  }
+  // Show processing
+  const btn = document.querySelector('.pay-btn');
+  btn.textContent='Processing…';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('paymentContent').style.display='none';
+    const succ = document.getElementById('paySuccess');
+    succ.classList.add('active');
+    // Receipt
+    const txn = 'SS'+Date.now().toString().slice(-8);
+    const now = new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+    document.getElementById('receiptCard').innerHTML=`
+      <div class="receipt-row"><span class="rl">Transaction ID</span><span class="rv">${txn}</span></div>
+      <div class="receipt-row"><span class="rl">Date & Time</span><span class="rv">${now}</span></div>
+      <div class="receipt-row"><span class="rl">Tutor</span><span class="rv">${state.selectedTutor?.name||'—'}</span></div>
+      <div class="receipt-row"><span class="rl">Subject</span><span class="rv">${state.selectedSubject?.name||'—'}</span></div>
+      <div class="receipt-row"><span class="rl">Rating Given</span><span class="rv">${'★'.repeat(state.rating)}</span></div>
+      <div class="receipt-row"><span class="rl">Amount Paid</span><span class="rv" style="color:var(--accent);font-size:1rem">₹${state._payTotal}</span></div>
+    `;
+  }, 2000);
+}
+function startNewSession(){
+  state.selectedSubject=null; state.selectedTutor=null; state.rating=0;
+  state.chatMessages=[]; state.selectedDuration=20; state.selectedPrice=299;
+  document.getElementById('paymentContent').style.display='block';
+  document.getElementById('paySuccess').classList.remove('active');
+  document.querySelector('.pay-btn').textContent='Pay ₹368 →';
+  document.querySelector('.pay-btn').disabled=false;
+  document.getElementById('doubtText').value='';
+  document.getElementById('doubtTopic').value='';
+  document.getElementById('charCount').textContent='0';
+  document.getElementById('upiId').value='';
+  document.querySelectorAll('.star-btn').forEach(b=>b.classList.remove('lit'));
+  renderSubjectsGrid();
+  document.querySelectorAll('.subject-card').forEach(c=>c.classList.remove('selected'));
+  goToTab(1);
+}
+
+/* ─────────────────────────────────
+   INTERCEPT goToTab to handle chip rendering
+───────────────────────────────── */
+const _goToTab = goToTab;
+// Patch tab2 to render chip before showing
+const origGoToTab = goToTab;
+window.goToTab = function(n){
+  if(n===2) renderTab2Chip();
+  origGoToTab(n);
+};
+
+/* ─────────────────────────────────
+   LANDING: chip clicks
+───────────────────────────────── */
+document.querySelectorAll('.app-chip').forEach(c=>{
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.app-chip').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+/* ─────────────────────────────────
+   CLOSE AUTH on backdrop click
+───────────────────────────────── */
+document.getElementById('authModal').addEventListener('click',function(e){
+  if(e.target===this) closeAuth();
+});
+</script>
+</body>
+</html>
